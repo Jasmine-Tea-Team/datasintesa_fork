@@ -24,10 +24,21 @@ export class RawDataService {
     }));
     return this.rawDataModel.bulkWrite(ops, { ordered: false });
   }
-  async deleteMany(enodebId?: string, cellId?: string) {
+  async deleteMany(
+    enodebId?: string,
+    cellId?: string,
+    start?: Date,
+    end?: Date,
+  ) {
     const filter: any = {};
     if (enodebId) filter.enodebId = enodebId;
     if (cellId) filter.cellId = cellId;
+
+    if (start || end) {
+      filter.resultTime = {};
+      if (start) filter.resultTime.$gte = start;
+      if (end) filter.resultTime.$lte = end;
+    }
 
     return this.rawDataModel.deleteMany(filter);
   }

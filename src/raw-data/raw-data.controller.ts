@@ -98,8 +98,8 @@ export class RawDataController {
 
       const response = {
         total: data.length,
-        data
-      }
+        data,
+      };
 
       return res.status(HttpStatus.OK).json({
         statusCode: HttpStatus.OK,
@@ -147,16 +147,26 @@ export class RawDataController {
     @Res() res: Response,
     @Query('enodebId') enodebId?: string,
     @Query('cellId') cellId?: string,
+    @Query('startDate') startDate?: string,
+    @Query('endDate') endDate?: string,
   ) {
     try {
-      const result = await this.rawDataService.deleteMany(enodebId, cellId);
+      const start = startDate ? new Date(startDate) : undefined;
+      const end = endDate ? new Date(endDate) : undefined;
+
+      const result = await this.rawDataService.deleteMany(
+        enodebId,
+        cellId,
+        start,
+        end,
+      );
 
       return res.status(HttpStatus.OK).json({
         statusCode: HttpStatus.OK,
         message: 'Raw data deleted successfully',
         data: {
           deletedCount: result.deletedCount,
-          filter: { enodebId, cellId },
+          filter: { enodebId, cellId, startDate, endDate },
         },
       });
     } catch (error) {
