@@ -66,7 +66,7 @@ Server akan berjalan di `http://localhost:<PORT>` sesuai konfigurasi `.env`.
 {
   "statusCode": 201,
   "message": "CSV uploaded and data inserted successfully",
-  "data": [ /* inserted documents */ ]
+  "data"
 }
 ```
 
@@ -85,7 +85,7 @@ Server akan berjalan di `http://localhost:<PORT>` sesuai konfigurasi `.env`.
   "message": "Graph data fetched successfully",
   "response": {
     "total": 10,
-    "data": [ /* array of graph data */ ]
+    "data"
   }
 }
 ```
@@ -98,7 +98,7 @@ Server akan berjalan di `http://localhost:<PORT>` sesuai konfigurasi `.env`.
 {
   "statusCode": 200,
   "message": "Dashboard statistics fetched successfully",
-  "data": { /* dashboard stats */ }
+  "data"
 }
 ```
 
