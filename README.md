@@ -135,3 +135,6 @@ Server akan berjalan di `http://localhost:<PORT>` sesuai konfigurasi `.env`.
 ## License
 
 MIT License © 2025
+
+
+#edit on 20 oct 2025
